@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Madison Coffeeshop — Menu</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #54420c;
+      --gold-light: #E8C96A;
+      --gold-pale: #F5EDD3;
+      --cream: #FFFDF7;
+      --beige: #F5F0E8;
+      --beige-dark: #EDE5D5;
+      --dark: #2A1F14;
+      --brown: #c89573;
+      --brown-mid: #6B4C35;
+      --text-main: #2A1F14;
+      --text-muted: #7A6550;
+      --white: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, var(--brown) 0%, #1a0f08 60%, #2e1c0e 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 3rem 1.5rem 2.5rem;
+      text-align: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(201,168,76,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-noise {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* ── LANG TOGGLE ── */
+    .lang-toggle {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 50px;
+      padding: 3px;
+      backdrop-filter: blur(8px);
+    }
+    .lang-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 0.3rem 0.7rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.22s, color 0.22s;
+      background: transparent;
+      color: rgba(255,255,255,0.5);
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--gold), #a8872a);
+      color: var(--dark);
+      box-shadow: 0 2px 8px rgba(201,168,76,0.4);
+    }
+
+    .logo-ring {
+      width: 90px;
+      height: 90px;
+      border: 2.5px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+      position: relative;
+      background: rgba(201,168,76,0.07);
+    }
+    .logo-ring::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 50%;
+    }
+    .logo-initials {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 8vw, 3rem);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.06em;
+      margin: 0 0 0.3rem;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    }
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--gold-light);
+      letter-spacing: 0.18em;
+      text-transform: lowercase;
+      margin: 0 0 1.5rem;
+    }
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      justify-content: center;
+      margin-bottom: 1.8rem;
+    }
+    .hero-divider span { width: 40px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+    .hero-divider span:last-child { background: linear-gradient(90deg, var(--gold), transparent); }
+    .hero-divider .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+
+    /* ── SEARCH ── */
+    .search-wrap {
+      position: relative;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .search-input {
+      width: 100%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 50px;
+      padding: 0.65rem 1rem 0.65rem 2.8rem;
+      color: var(--white);
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .search-input::placeholder { color: rgba(255,255,255,0.45); }
+    .search-input:focus {
+      border-color: var(--gold);
+      background: rgba(255,255,255,0.15);
+    }
+    .search-icon {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      pointer-events: none;
+    }
+
+    /* ── STICKY NAV ── */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--brown);
+      box-shadow: 0 2px 20px rgba(42,31,20,0.25);
+    }
+    .cat-scroll {
+      display: flex;
+      overflow-x: auto;
+      gap: 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-behavior: smooth;
+    }
+    .cat-scroll::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      flex-shrink: 0;
+      padding: 0.85rem 1.1rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.6);
+      border-bottom: 2.5px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+      cursor: pointer;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .cat-btn.active {
+      color: var(--gold-light);
+      border-bottom-color: var(--gold);
+    }
+    .cat-btn:hover:not(.active) { color: rgba(255,255,255,0.85); }
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 2rem;
+    }
+
+    /* ── SECTION ── */
+    .menu-section { margin-bottom: 2.5rem; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+    .section-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #9d7b1c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(201,168,76,0.3);
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin: 0;
+    }
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--beige-dark), transparent);
+    }
+
+    /* ── CARDS ── */
+    .items-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .item-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      box-shadow: 0 1px 8px rgba(42,31,20,0.06), 0 0 0 1px rgba(42,31,20,0.04);
+      transition: box-shadow 0.2s, transform 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+    .item-card:active { transform: scale(0.985); }
+    .item-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: transparent;
+      border-radius: 14px 0 0 14px;
+      transition: background 0.2s;
+    }
+    .item-card.bestseller::before {
+      background: linear-gradient(180deg, var(--gold), #a8872a);
+    }
+
+    .item-info { flex: 1; min-width: 0; }
+    .item-name-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.2rem;
+    }
+    .item-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--dark);
+      line-height: 1.3;
+    }
+    .badge-heart {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      background: linear-gradient(135deg, #fff0f3, #ffe0e6);
+      border: 1px solid #ffb3c1;
+      color: #c0392b;
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 20px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .item-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+    .item-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding-top: 0.1rem;
+    }
+    .item-price .currency {
+      font-size: 0.7rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 0.15rem;
+    }
+
+    /* ── FORMULE CARDS (special) ── */
+    .formule-card {
+      background: linear-gradient(135deg, var(--brown) 0%, #2e1c0e 100%);
+      border-radius: 16px;
+      padding: 1.2rem;
+      color: var(--white);
+      box-shadow: 0 4px 20px rgba(42,31,20,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .formule-card::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.12);
+    }
+    .formule-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin: 0 0 0.3rem;
+    }
+    .formule-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      margin: 0 0 0.7rem;
+    }
+    .formule-price .formule-currency {
+      font-size: 0.8rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      color: rgba(255,255,255,0.6);
+      margin-left: 0.2rem;
+    }
+    .formule-items {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .formule-items li {
+      font-size: 0.75rem;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.25);
+      padding: 0.2rem 0.55rem;
+      border-radius: 20px;
+      color: rgba(255,255,255,0.85);
+    }
+
+    /* ── NO RESULTS ── */
+    .no-results {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+    }
+    .no-results .nr-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+    .no-results p { font-size: 0.9rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 2rem 1rem 2.5rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      margin-bottom: 0.3rem;
+    }
+    .footer-tagline {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.1em;
+    }
+    .insta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.65rem 1.4rem;
+      border-radius: 50px;
+      text-decoration: none;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 15px rgba(220,39,67,0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .insta-btn:active { transform: scale(0.96); }
+    .footer-credit {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.04em;
+    }
+    .footer-credit strong { color: var(--gold); font-weight: 600; }
+
+    /* ── SCROLL ANIMATION ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── LANG TRANSITION ── */
+    .lang-fade {
+      transition: opacity 0.18s ease;
+    }
+    .lang-fade.switching {
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<header class="hero">
+  <div class="hero-noise"></div>
+
+  <!-- Language Toggle -->
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btnFR" onclick="setLang('fr')">FR</button>
+    <button class="lang-btn" id="btnEN" onclick="setLang('en')">EN</button>
+  </div>
+
+  <div style="position:relative;z-index:1">
+    <div class="logo-ring">
+      <span class="logo-initials">MD</span>
+    </div>
+    <h1 class="hero-title">MADISON</h1>
+    <p class="hero-subtitle">coffeeshop</p>
+    <div class="hero-divider">
+      <span></span>
+      <div class="dot"></div>
+      <span></span>
+    </div>
+    <div class="search-wrap">
+      <svg class="search-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="Rechercher une boisson…" autocomplete="off" />
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════ STICKY NAV ═══════════════ -->
+<nav class="sticky-nav" id="stickyNav">
+  <div class="cat-scroll" id="catScroll">
+    <button class="cat-btn active" data-cat="all">✦ <span class="nav-label" data-key="navAll">Tout</span></button>
+    <button class="cat-btn" data-cat="petit-dej">🌅 <span class="nav-label" data-key="navPetitDej">Petit Déj</span></button>
+    <button class="cat-btn" data-cat="cafe">☕ <span class="nav-label" data-key="navCafe">Cafés</span></button>
+    <button class="cat-btn" data-cat="cafe-madison">✨ <span class="nav-label" data-key="navCafeMadison">Café Madison</span></button>
+    <button class="cat-btn" data-cat="chocolat">🍫 <span class="nav-label" data-key="navChocolat">Chocolats</span></button>
+    <button class="cat-btn" data-cat="the">🍃 <span class="nav-label" data-key="navThe">Thés</span></button>
+    <button class="cat-btn" data-cat="cold">🧊 <span class="nav-label" data-key="navCold">Cold Drinks</span></button>
+    <button class="cat-btn" data-cat="milkshake">🥤 <span class="nav-label" data-key="navMilkshake">Milkshakes</span></button>
+    <button class="cat-btn" data-cat="frappuccino">❄️ <span class="nav-label" data-key="navFrappuccino">Frappuccinos</span></button>
+    <button class="cat-btn" data-cat="smoothie">🍓 <span class="nav-label" data-key="navSmoothie">Smoothies</span></button>
+    <button class="cat-btn" data-cat="cocktail">🍹 <span class="nav-label" data-key="navCocktail">Cocktails</span></button>
+    <button class="cat-btn" data-cat="mojito">🌿 <span class="nav-label" data-key="navMojito">Mojitos</span></button>
+    <button class="cat-btn" data-cat="jus">🍊 <span class="nav-label" data-key="navJus">Jus</span></button>
+    <button class="cat-btn" data-cat="detox">🥗 <span class="nav-label" data-key="navDetox">Détox</span></button>
+    <button class="cat-btn" data-cat="crepe-sucree">🥞 <span class="nav-label" data-key="navCrepeSucree">Crêpes Sucrées</span></button>
+    <button class="cat-btn" data-cat="crepe-salee">🧀 <span class="nav-label" data-key="navCrepeSalee">Crêpes Salées</span></button>
+    <button class="cat-btn" data-cat="gaufre">🧇 <span class="nav-label" data-key="navGaufre">Gaufres</span></button>
+    <button class="cat-btn" data-cat="delices">🎂 <span class="nav-label" data-key="navDelices">Nos Délices</span></button>
+    <button class="cat-btn" data-cat="chicha">💨 <span class="nav-label" data-key="navChicha">Chicha</span></button>
+    <button class="cat-btn" data-cat="jawajim">🏺 <span class="nav-label" data-key="navJawajim">Jawajim</span></button>
+  </div>
+</nav>
+
+<!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+<main class="main-content" id="mainContent">
+  <div id="menuContainer" class="lang-fade"></div>
+  <div id="noResults" class="no-results" style="display:none">
+    <div class="nr-icon">☕</div>
+    <p id="noResultsText">Aucun résultat pour votre recherche.</p>
+  </div>
+</main>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-logo">Madison Coffeeshop</div>
+  <div class="footer-tagline">BARDO · TUNISIE</div>
+  <div>
+    <a href="https://www.instagram.com/madison_coffee_bardo/" target="_blank" class="insta-btn">
+      <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      <span id="instaLabel">Suivez-nous sur Instagram</span>
+    </a>
+  </div>
+  <div class="footer-credit">Conçu par <strong>Wael Thamri</strong></div>
+</footer>
+
+<script>
+// ════════════════════════════════════════
+//  CURRENT LANGUAGE
+// ════════════════════════════════════════
+let currentLang = 'fr';
+
+// ════════════════════════════════════════
+//  UI STRINGS (FR / EN)
+// ════════════════════════════════════════
+const uiStrings = {
+  fr: {
+    searchPlaceholder: 'Rechercher une boisson…',
+    noResults: 'Aucun résultat pour votre recherche.',
+    badgeHeart: 'Coup de ❤️',
+    instaLabel: 'Suivez-nous sur Instagram',
+    navAll: 'Tout',
+    navCafe: 'Cafés',
+    navCafeMadison: 'Café Madison',
+    navChocolat: 'Chocolats',
+    navThe: 'Thés',
+    navCold: 'Cold Drinks',
+    navMilkshake: 'Milkshakes',
+    navFrappuccino: 'Frappuccinos',
+    navSmoothie: 'Smoothies',
+    navCocktail: 'Cocktails',
+    navMojito: 'Mojitos',
+    navJus: 'Jus',
+    navDetox: 'Détox',
+    navCrepeSucree: 'Crêpes Sucrées',
+    navCrepeSalee: 'Crêpes Salées',
+    navGaufre: 'Gaufres',
+    navDelices: 'Nos Délices',
+    navPetitDej: 'Petit Déj',
+    navChicha: 'Chicha',
+    navJawajim: 'Jawajim',
+  },
+  en: {
+    searchPlaceholder: 'Search for a drink…',
+    noResults: 'No results found for your search.',
+    badgeHeart: 'Fan Fav ❤️',
+    instaLabel: 'Follow us on Instagram',
+    navAll: 'All',
+    navCafe: 'Coffees',
+    navCafeMadison: 'Madison Coffee',
+    navChocolat: 'Hot Chocolates',
+    navThe: 'Teas',
+    navCold: 'Cold Drinks',
+    navMilkshake: 'Milkshakes',
+    navFrappuccino: 'Frappuccinos',
+    navSmoothie: 'Smoothies',
+    navCocktail: 'Cocktails',
+    navMojito: 'Mojitos',
+    navJus: 'Fresh Juices',
+    navDetox: 'Detox',
+    navCrepeSucree: 'Sweet Crêpes',
+    navCrepeSalee: 'Savory Crêpes',
+    navGaufre: 'Waffles',
+    navDelices: 'Our Delights',
+    navPetitDej: 'Breakfast',
+    navChicha: 'Hookah',
+    navJawajim: 'Jawajim',
+  }
+};
+
+// ════════════════════════════════════════
+//  MENU DATA — éditable facilement
+// ════════════════════════════════════════
+const menuData = [
+  // ─── CAFÉS ───
+  {
+    category: 'cafe',
+    categoryLabel: { fr: 'Cafés', en: 'Coffees' },
+    icon: '☕',
+    items: [
+      { name: { fr: 'Espresso',            en: 'Espresso'              }, desc: { fr: 'Café serré à l\'italienne',                               en: 'Classic Italian short shot'                          }, price: '3,000',  bestseller: false },
+      { name: { fr: 'Café Américain',      en: 'Americano'             }, desc: { fr: 'Espresso allongé à l\'eau chaude',                        en: 'Espresso lengthened with hot water'                  }, price: '3,200',  bestseller: false },
+      { name: { fr: 'Capucin',             en: 'Cappuccino Light'      }, desc: { fr: 'Espresso avec une touche de mousse de lait',              en: 'Espresso with a hint of milk foam'                   }, price: '3,300',  bestseller: false },
+      { name: { fr: 'Café Latte',          en: 'Café Latte'            }, desc: { fr: 'Espresso et lait chaud onctueux',                         en: 'Espresso with smooth steamed milk'                   }, price: '3,500',  bestseller: true  },
+      { name: { fr: 'Cappucino',           en: 'Cappuccino'            }, desc: { fr: 'Espresso, lait vapeur et mousse crémeuse',                en: 'Espresso, steamed milk and creamy foam'              }, price: '3,500',  bestseller: true  },
+      { name: { fr: 'Café Turc',           en: 'Turkish Coffee'        }, desc: { fr: 'Café turc traditionnel préparé à l\'ancienne',            en: 'Traditional Turkish coffee, brewed the old way'      }, price: '6,000',  bestseller: false },
+      { name: { fr: 'Nescafé',             en: 'Instant Coffee'        }, desc: { fr: 'Café instantané classique',                               en: 'Classic instant coffee'                              }, price: '6,000',  bestseller: false },
+      { name: { fr: 'Chocolat au Lait',    en: 'Milk Hot Chocolate'    }, desc: { fr: 'Lait chaud chocolaté',                                    en: 'Warm chocolatey milk'                                }, price: '3,500',  bestseller: false },
+      { name: { fr: 'Supplément Arôme',    en: 'Flavor Add-on'         }, desc: { fr: 'Vanille, caramel, noisette…',                             en: 'Vanilla, caramel, hazelnut…'                         }, price: '2,000',  bestseller: false },
+    ]
+  },
+
+  // ─── CAFÉ MADISON ───
+  {
+    category: 'cafe-madison',
+    categoryLabel: { fr: 'Café Madison', en: 'Madison Coffee' },
+    icon: '✨',
+    items: [
+      { name: { fr: 'Café Tiramisu',  en: 'Tiramisu Coffee'  }, desc: { fr: 'Espresso · langue du chat · crème chantilly · tiramisu',            en: 'Espresso · ladyfinger · whipped cream · tiramisu'    }, price: '7,000',  bestseller: true  },
+      { name: { fr: 'Café Brownies',  en: 'Brownie Coffee'   }, desc: { fr: 'Espresso · mousse au lait · crème chantilly · brownies',             en: 'Espresso · milk foam · whipped cream · brownies'     }, price: '7,000',  bestseller: true  },
+      { name: { fr: 'Madison Café',   en: 'Madison Coffee'   }, desc: { fr: 'Espresso · nutella · glacé · vanille · crème chantilly',             en: 'Espresso · nutella · vanilla ice cream · whipped cream'}, price: '9,000', bestseller: true  },
+    ]
+  },
+
+  // ─── CHOCOLAT CHAUD ───
+  {
+    category: 'chocolat',
+    categoryLabel: { fr: 'Chocolat Chaud', en: 'Hot Chocolate' },
+    icon: '🍫',
+    items: [
+      { name: { fr: 'Chocolat Classique',  en: 'Classic Hot Chocolate'  }, desc: { fr: 'Chocolat chaud onctueux',                               en: 'Rich and smooth hot chocolate'                       }, price: '8,000',  bestseller: false },
+      { name: { fr: 'Plaisir du Chocolat', en: 'Chocolate Pleasure'     }, desc: { fr: 'Nutella · crème de Nestlé',                              en: 'Nutella · Nestlé cream'                              }, price: '9,000',  bestseller: true  },
+      { name: { fr: 'Chocolat Cookies',    en: 'Cookies Hot Chocolate'  }, desc: { fr: 'Chocolat chaud aux cookies croustillants',              en: 'Hot chocolate with crunchy cookies'                  }, price: '9,000',  bestseller: false },
+      { name: { fr: 'Chocolat Madison',    en: 'Madison Hot Chocolate'  }, desc: { fr: 'Nutella · caramel beurre salé · fruits secs',            en: 'Nutella · salted butter caramel · mixed nuts'        }, price: '12,000', bestseller: true  },
+    ]
+  },
+
+  // ─── THÉS ───
+  {
+    category: 'the',
+    categoryLabel: { fr: 'Thés', en: 'Teas' },
+    icon: '🍃',
+    items: [
+      { name: { fr: 'Thé Vert',           en: 'Green Tea'          }, desc: { fr: 'Thé vert nature délicat',                              en: 'Delicate plain green tea'                            }, price: '6,000',  bestseller: false },
+      { name: { fr: 'Thé aux Amandes',    en: 'Almond Tea'         }, desc: { fr: 'Thé parfumé aux amandes grillées',                    en: 'Fragrant tea with roasted almonds'                   }, price: '8,000',  bestseller: true  },
+      { name: { fr: 'Thé aux Pignons',    en: 'Pine Nut Tea'       }, desc: { fr: 'Thé aux pignons de pin',                              en: 'Tea with pine nuts'                                  }, price: '9,000',  bestseller: false },
+      { name: { fr: 'Thé Madison',        en: 'Madison Tea'        }, desc: { fr: 'Mélange maison de fruits secs',                       en: 'House blend of dried fruits & nuts'                  }, price: '9,000',  bestseller: true  },
+    ]
+  },
+
+  // ─── COLD DRINKS ───
+  {
+    category: 'cold',
+    categoryLabel: { fr: 'Cold Drinks', en: 'Cold Drinks' },
+    icon: '🧊',
+    items: [
+      { name: { fr: 'Eau 0,5 L',           en: 'Water 0.5 L'          }, desc: { fr: 'Eau minérale fraîche',                              en: 'Fresh mineral water'                                 }, price: '1,500',  bestseller: false },
+      { name: { fr: 'Eau 1 L',             en: 'Water 1 L'            }, desc: { fr: 'Grande eau minérale',                               en: 'Large mineral water'                                 }, price: '3,000',  bestseller: false },
+      { name: { fr: 'Eau Gazeifiée',       en: 'Sparkling Water'      }, desc: { fr: 'Eau pétillante rafraîchissante',                    en: 'Refreshing sparkling water'                          }, price: '3,000',  bestseller: false },
+      { name: { fr: 'Soda',                en: 'Soda'                 }, desc: { fr: 'Coca-Cola, Fanta, Sprite…',                         en: 'Coca-Cola, Fanta, Sprite…'                           }, price: '3,500',  bestseller: false },
+      { name: { fr: 'Scheweppes',          en: 'Schweppes'            }, desc: { fr: 'Schweppes tonic ou agrumes',                        en: 'Schweppes tonic or citrus'                           }, price: '5,000',  bestseller: false },
+      { name: { fr: 'Boisson Énergétique', en: 'Energy Drink'        }, desc: { fr: 'Red Bull ou équivalent',                            en: 'Red Bull or equivalent'                              }, price: '9,000',  bestseller: false },
+    ]
+  },
+
+  // ─── MILKSHAKES ───
+  {
+    category: 'milkshake',
+    categoryLabel: { fr: 'Milkshakes', en: 'Milkshakes' },
+    icon: '🥤',
+    items: [
+      { name: { fr: 'Douceur',       en: 'Sweetness'     }, desc: { fr: 'Oreo ou Nutella ou Spéculoos ou Kinder · glace vanille',     en: 'Oreo or Nutella or Speculoos or Kinder · vanilla ice cream' }, price: '10,000', bestseller: false },
+      { name: { fr: 'Berry Oreo',    en: 'Berry Oreo'    }, desc: { fr: 'Oreo · fruit rouge · glace vanille',                        en: 'Oreo · red berries · vanilla ice cream'                    }, price: '12,000', bestseller: true  },
+      { name: { fr: 'Diamant Noir',  en: 'Black Diamond' }, desc: { fr: 'Nutella · Oreo · Kinder · pépite de chocolat noir',          en: 'Nutella · Oreo · Kinder · dark chocolate chips'            }, price: '13,000', bestseller: true  },
+      { name: { fr: 'Le Madison',    en: 'The Madison'   }, desc: { fr: 'Glace vanille · Nutella · caramel beurre salé · fruit sec',  en: 'Vanilla ice cream · Nutella · salted caramel · mixed nuts' }, price: '14,000', bestseller: true  },
+    ]
+  },
+
+  // ─── FRAPPUCCINOS ───
+  {
+    category: 'frappuccino',
+    categoryLabel: { fr: 'Frappuccinos', en: 'Frappuccinos' },
+    icon: '❄️',
+    items: [
+      { name: { fr: 'Frappuccino Caramel',  en: 'Caramel Frappuccino'  }, desc: { fr: 'Café frappé au caramel crémeux',    en: 'Blended coffee with creamy caramel'           }, price: '8,000',  bestseller: true  },
+      { name: { fr: 'Frappuccino Cookies',  en: 'Cookies Frappuccino'  }, desc: { fr: 'Café frappé aux cookies',           en: 'Blended coffee with cookies'                  }, price: '8,000',  bestseller: false },
+      { name: { fr: 'Frappuccino Biscuit',  en: 'Biscuit Frappuccino'  }, desc: { fr: 'Crêpes · gaufre · pancake',         en: 'Crêpes · waffle · pancake'                    }, price: '8,000',  bestseller: false },
+    ]
+  },
+
+  // ─── SMOOTHIES ───
+  {
+    category: 'smoothie',
+    categoryLabel: { fr: 'Smoothies', en: 'Smoothies' },
+    icon: '🍓',
+    items: [
+      { name: { fr: 'Pina Colada',   en: 'Pina Colada'      }, desc: { fr: 'Ananas · noix de coco',                                       en: 'Pineapple · coconut'                                  }, price: '10,000', bestseller: false },
+      { name: { fr: 'Exotique',      en: 'Exotic'           }, desc: { fr: 'Citron · kiwi · ananas · boule de glace vanille',              en: 'Lemon · kiwi · pineapple · vanilla ice cream scoop'   }, price: '10,000', bestseller: false },
+      { name: { fr: 'Rich Fraîche',  en: 'Rich Fresh'       }, desc: { fr: 'Pêche ou melon',                                              en: 'Peach or melon'                                       }, price: '10,000', bestseller: false },
+      { name: { fr: 'Red Moon',      en: 'Red Moon'         }, desc: { fr: 'Fruit de bois · fraise · banane · boule de glace · vanille',   en: 'Forest fruits · strawberry · banana · vanilla ice cream'}, price: '10,000', bestseller: true  },
+      { name: { fr: 'Madison',       en: 'Madison'          }, desc: { fr: 'Granola · banane · fruit sec · fruit rouge · chériha',         en: 'Granola · banana · dried fruits · red berries · custard apple'}, price: '14,000', bestseller: true  },
+      { name: { fr: 'Litchis',       en: 'Lychee'           }, desc: { fr: 'Smoothie aux litchis frais',                                  en: 'Fresh lychee smoothie'                                }, price: '10,000', bestseller: false },
+    ]
+  },
+
+  // ─── COCKTAILS ───
+  {
+    category: 'cocktail',
+    categoryLabel: { fr: 'Cocktails', en: 'Cocktails' },
+    icon: '🍹',
+    items: [
+      { name: { fr: 'Symphonie de Fruit de Saison', en: 'Seasonal Fruit Symphony' }, desc: { fr: 'Assortiment de fruits de saison',               en: 'Seasonal fruit assortment'                            }, price: '9,500',  bestseller: true  },
+      { name: { fr: 'Suprême de Banane',            en: 'Banana Supreme'          }, desc: { fr: 'Cocktail onctueux à la banane',                 en: 'Smooth banana cocktail'                               }, price: '8,000',  bestseller: false },
+      { name: { fr: 'Fraîcheur',                    en: 'Freshness'               }, desc: { fr: 'Jus citronnade · jus ananas · glace vanille',   en: 'Lemonade · pineapple juice · vanilla ice cream'       }, price: '10,000', bestseller: false },
+      { name: { fr: 'Merveillé',                    en: 'Marvelous'               }, desc: { fr: 'Banane · datte · miel · fruit sec',             en: 'Banana · date · honey · dried fruits'                 }, price: '12,000', bestseller: true  },
+    ]
+  },
+
+  // ─── MOJITOS ───
+  {
+    category: 'mojito',
+    categoryLabel: { fr: 'Mojitos', en: 'Mojitos' },
+    icon: '🌿',
+    items: [
+      { name: { fr: 'Virgin Classique',    en: 'Classic Virgin'    }, desc: { fr: 'Mojito classique sans alcool, menthe fraîche',    en: 'Classic non-alcoholic mojito, fresh mint'             }, price: '8,500',  bestseller: true  },
+      { name: { fr: 'The Red',             en: 'The Red'           }, desc: { fr: 'Fruit rouge · mojito rouge vibrant',              en: 'Red berries · vibrant red mojito'                     }, price: '9,000',  bestseller: false },
+      { name: { fr: 'The Blue',            en: 'The Blue'          }, desc: { fr: 'Curaçao bleu · rafraîchissant et coloré',         en: 'Blue Curaçao · refreshing and colorful'               }, price: '9,000',  bestseller: false },
+      { name: { fr: 'Mojitos Pomme',       en: 'Apple Mojito'      }, desc: { fr: 'Pomme verte · menthe · citron',                  en: 'Green apple · mint · lemon'                           }, price: '9,000',  bestseller: false },
+      { name: { fr: 'Énergétique',         en: 'Energy Mojito'     }, desc: { fr: 'Boisson énergisante mixée',                     en: 'Energy drink blended mojito'                          }, price: '12,000', bestseller: false },
+    ]
+  },
+
+  // ─── JUS ───
+  {
+    category: 'jus',
+    categoryLabel: { fr: 'Jus Frais', en: 'Fresh Juices' },
+    icon: '🍊',
+    items: [
+      { name: { fr: 'Ananas, Banane',          en: 'Pineapple & Banana'     }, desc: { fr: 'Jus frais mixé ananas et banane',            en: 'Fresh blended pineapple and banana juice'             }, price: '10,000', bestseller: false },
+      { name: { fr: 'Orange',                  en: 'Orange'                 }, desc: { fr: 'Jus d\'orange fraîchement pressé',           en: 'Freshly squeezed orange juice'                        }, price: '6,000',  bestseller: true  },
+      { name: { fr: 'Citronnade',              en: 'Lemonade'               }, desc: { fr: 'Limonade maison fraîche',                    en: 'Fresh homemade lemonade'                              }, price: '8,000',  bestseller: true  },
+      { name: { fr: 'Fraise',                  en: 'Strawberry'             }, desc: { fr: 'Jus de fraise frais et naturel',             en: 'Fresh and natural strawberry juice'                   }, price: '7,500',  bestseller: false },
+      { name: { fr: 'Citronnade aux Amandes',  en: 'Almond Lemonade'        }, desc: { fr: 'Citronnade avec amandes mixées',             en: 'Lemonade with blended almonds'                        }, price: '7,000',  bestseller: false },
+      { name: { fr: 'Citronnade à la Menthe',  en: 'Mint Lemonade'          }, desc: { fr: 'Citronnade fraîche et menthée',              en: 'Fresh and minty lemonade'                             }, price: '6,000',  bestseller: false },
+    ]
+  },
+
+  // ─── DÉTOX ───
+  {
+    category: 'detox',
+    categoryLabel: { fr: 'Détox', en: 'Detox' },
+    icon: '🥗',
+    items: [
+      { name: { fr: 'Healthy',  en: 'Healthy'  }, desc: { fr: 'Pomme · carotte · gingembre',        en: 'Apple · carrot · ginger'              }, price: '10,000', bestseller: false },
+      { name: { fr: 'Bio',      en: 'Organic'  }, desc: { fr: 'Concombre · pomme · épinard',         en: 'Cucumber · apple · spinach'           }, price: '10,000', bestseller: false },
+      { name: { fr: 'Hawaii',   en: 'Hawaii'   }, desc: { fr: 'Ananas · kiwi · banane',              en: 'Pineapple · kiwi · banana'            }, price: '10,000', bestseller: true  },
+    ]
+  },
+
+  // ─── CRÊPES SUCRÉES ───
+  {
+    category: 'crepe-sucree',
+    categoryLabel: { fr: 'Crêpes Sucrées', en: 'Sweet Crêpes' },
+    icon: '🥞',
+    items: [
+      { name: { fr: 'Nutella',                     en: 'Nutella'                    }, desc: { fr: 'Crêpe au Nutella fondant',                          en: 'Crêpe with melted Nutella'                           }, price: '8,500',  bestseller: false },
+      { name: { fr: 'Nutella Banane',              en: 'Nutella Banana'             }, desc: { fr: 'Crêpe Nutella avec banane fraîche',                  en: 'Nutella crêpe with fresh banana'                     }, price: '11,000', bestseller: true  },
+      { name: { fr: 'Nutella Fruit Sec',           en: 'Nutella & Nuts'             }, desc: { fr: 'Crêpe Nutella et fruits secs croquants',              en: 'Nutella crêpe with crunchy dried fruits'             }, price: '11,000', bestseller: false },
+      { name: { fr: 'Nutella Spéculos',            en: 'Nutella Speculoos'          }, desc: { fr: 'Crêpe Nutella avec biscuits spéculoos',               en: 'Nutella crêpe with speculoos biscuits'               }, price: '11,000', bestseller: false },
+      { name: { fr: 'Nutella Caramel Beurre Salé', en: 'Nutella Salted Caramel'    }, desc: { fr: 'Crêpe Nutella et caramel beurre salé',                en: 'Nutella crêpe with salted butter caramel'            }, price: '9,000',  bestseller: true  },
+      { name: { fr: 'Madison',                     en: 'Madison'                   }, desc: { fr: 'Milka · Nutella · Oreo — la signature',               en: 'Milka · Nutella · Oreo — the signature'              }, price: '14,000', bestseller: true  },
+    ]
+  },
+
+  // ─── CRÊPES SALÉES ───
+  {
+    category: 'crepe-salee',
+    categoryLabel: { fr: 'Crêpes Salées', en: 'Savory Crêpes' },
+    icon: '🧀',
+    items: [
+      { name: { fr: 'Thon Fromage',       en: 'Tuna & Cheese'      }, desc: { fr: 'Crêpe salée au thon et fromage fondu',             en: 'Savory crêpe with tuna and melted cheese'             }, price: '9,000',  bestseller: false },
+      { name: { fr: 'Jambon Fromage',     en: 'Ham & Cheese'       }, desc: { fr: 'Crêpe salée au jambon et fromage',                 en: 'Savory crêpe with ham and cheese'                     }, price: '9,000',  bestseller: true  },
+      { name: { fr: 'Escalope Fromage',   en: 'Chicken & Cheese'   }, desc: { fr: 'Crêpe salée à l\'escalope et fromage',             en: 'Savory crêpe with chicken cutlet and cheese'          }, price: '10,000', bestseller: false },
+      { name: { fr: 'Pépéroni Fromage',   en: 'Pepperoni & Cheese' }, desc: { fr: 'Crêpe salée au pepperoni et fromage',              en: 'Savory crêpe with pepperoni and cheese'               }, price: '9,000',  bestseller: false },
+      { name: { fr: 'Supplément',         en: 'Extra Topping'      }, desc: { fr: 'Ajout de garniture supplémentaire',                en: 'Add an extra topping of your choice'                  }, price: '3,000',  bestseller: false },
+    ]
+  },
+
+  // ─── GAUFRES ───
+  {
+    category: 'gaufre',
+    categoryLabel: { fr: 'Gaufres', en: 'Waffles' },
+    icon: '🧇',
+    items: [
+      { name: { fr: 'Nutella',      en: 'Nutella Waffle'    }, desc: { fr: 'Gaufre généreuse au Nutella',                     en: 'Generous Nutella waffle'                              }, price: '9,000',  bestseller: false },
+      { name: { fr: 'Banane',       en: 'Banana Waffle'     }, desc: { fr: 'Gaufre à la banane caramélisée',                  en: 'Waffle with caramelized banana'                       }, price: '10,000', bestseller: false },
+      { name: { fr: 'Fruits Secs',  en: 'Nuts Waffle'       }, desc: { fr: 'Gaufre aux fruits secs croquants',                en: 'Waffle with crunchy mixed nuts'                       }, price: '10,000', bestseller: false },
+      { name: { fr: 'Spéciale',     en: 'Special Waffle'    }, desc: { fr: 'Gaufre garnie façon spéciale Madison',            en: 'Waffle garnished the special Madison way'             }, price: '13,000', bestseller: true  },
+      { name: { fr: 'Madison',      en: 'Madison Waffle'    }, desc: { fr: 'La gaufre signature aux saveurs maison',          en: 'The signature house-style waffle'                     }, price: '15,000', bestseller: true  },
+    ]
+  },
+
+  // ─── NOS DÉLICES ───
+  {
+    category: 'delices',
+    categoryLabel: { fr: 'Nos Délices', en: 'Our Delights' },
+    icon: '🎂',
+    items: [
+      { name: { fr: 'Cheesecake',           en: 'Cheesecake'           }, desc: { fr: 'Cheesecake crémeux maison',                      en: 'Creamy homemade cheesecake'                           }, price: '10,000', bestseller: true  },
+      { name: { fr: 'Gâteaux',              en: 'Cakes'                }, desc: { fr: 'Assortiment de gâteaux du jour',                 en: 'Daily assortment of cakes'                            }, price: '8,000',  bestseller: false },
+      { name: { fr: 'Tiramisu',             en: 'Tiramisu'             }, desc: { fr: 'Tiramisu classique fait maison',                 en: 'Classic homemade tiramisu'                            }, price: '8,000',  bestseller: true  },
+      { name: { fr: 'Deux Boules de Glace', en: 'Two Ice Cream Scoops' }, desc: { fr: 'Deux boules de glace au choix',                  en: 'Two scoops of ice cream of your choice'               }, price: '8,000',  bestseller: false },
+      { name: { fr: 'Bouza',                en: 'Bouza'                }, desc: { fr: 'Glace traditionnelle tunisienne',                en: 'Traditional Tunisian ice cream'                       }, price: '8,000',  bestseller: false },
+      { name: { fr: 'Assiette de Fruits',   en: 'Fruit Platter'        }, desc: { fr: 'Assiette de fruits frais de saison',            en: 'Fresh seasonal fruit platter'                         }, price: '14,000', bestseller: false },
+    ]
+  },
+
+  // ─── PETIT DÉJEUNER ───
+  {
+    category: 'petit-dej',
+    categoryLabel: { fr: 'Petit Déjeuner', en: 'Breakfast' },
+    icon: '🌅',
+    isFormule: true,
+    items: [
+      {
+        name: { fr: 'Bonjour', en: 'Good Morning' },
+        price: '7,500 TND',
+        tags: {
+          fr: ['Café au choix', 'Viennoiserie', 'Eau 0,5 L', 'Jus'],
+          en: ['Coffee of your choice', 'Pastry', 'Water 0.5 L', 'Juice']
+        },
+        bestseller: false
+      },
+      {
+        name: { fr: 'Madison', en: 'Madison' },
+        price: '16,000 / 30,000 TND',
+        subLabel: { fr: '1 Personne / 2 Personnes', en: '1 Person / 2 Persons' },
+        tags: {
+          fr: ['Café au choix', 'Viennoiserie', 'Beurre · Confiture · Miel', 'Eau 0,5 L', 'Jus', 'Assiette charcuterie', 'Omelette', 'Mini Pain Cake'],
+          en: ['Coffee of your choice', 'Pastry', 'Butter · Jam · Honey', 'Water 0.5 L', 'Juice', 'Cold cuts platter', 'Omelette', 'Mini Pound Cake']
+        },
+        bestseller: true
+      },
+      {
+        name: { fr: 'Menu Kids', en: 'Kids Menu' },
+        price: '10,000 TND',
+        tags: {
+          fr: ['Yaourt Granola', 'Chocolat au lait', 'Pain Cake', 'Eau 0,5 L'],
+          en: ['Granola Yogurt', 'Milk Hot Chocolate', 'Pound Cake', 'Water 0.5 L']
+        },
+        bestseller: false
+      },
+      {
+        name: { fr: 'Chesterfield', en: 'Chesterfield' },
+        price: '35,000 TND',
+        subLabel: { fr: '2 Personnes', en: '2 Persons' },
+        tags: {
+          fr: ['Café au choix', 'Viennoiserie', 'Beurre · Confiture · Miel', 'Yaourt naturelle', 'Eau 1 L', 'Jus', 'Assiette charcuterie', 'Omelette', 'Escalope grillée', 'Mini Pain Cake'],
+          en: ['Coffee of your choice', 'Pastry', 'Butter · Jam · Honey', 'Natural Yogurt', 'Water 1 L', 'Juice', 'Cold cuts platter', 'Omelette', 'Grilled Chicken Cutlet', 'Mini Pound Cake']
+        },
+        bestseller: true
+      },
+      {
+        name: { fr: 'Madison Arabesque', en: 'Madison Arabesque' },
+        price: '37,000 TND',
+        subLabel: { fr: '2 Personnes', en: '2 Persons' },
+        tags: {
+          fr: ['Café au choix', 'Viennoiserie', 'Beurre · Confiture · Chamia', 'Eau 1 L', 'Jus', 'Assiette charcuterie', 'Omelette', 'Ojja', 'Mlawi', 'Goutta · Huile d\'olive'],
+          en: ['Coffee of your choice', 'Pastry', 'Butter · Jam · Chamia', 'Water 1 L', 'Juice', 'Cold cuts platter', 'Omelette', 'Ojja (spiced eggs)', 'Mlawi flatbread', 'Goutta · Olive oil']
+        },
+        bestseller: true
+      },
+    ]
+  },
+
+  // ─── CHICHA KALOUD ───
+  {
+    category: 'chicha',
+    categoryLabel: { fr: 'Chicha Kaloud', en: 'Hookah' },
+    icon: '💨',
+    items: [
+      { name: { fr: 'Al Bekhir',          en: 'Al Bekhir'         }, desc: { fr: 'Menthe · pomme · raisin · chewing-gum',            en: 'Mint · apple · grape · bubblegum'                     }, price: '8,000',  bestseller: true  },
+      { name: { fr: 'Adaliya',            en: 'Adaliya'           }, desc: { fr: 'Love · Chikh Money · Hawaï',                      en: 'Love · Chikh Money · Hawaii flavors'                  }, price: '8,000',  bestseller: false },
+      { name: { fr: 'Supplément Glaçon',  en: 'Ice Add-on'        }, desc: { fr: 'Ajout de glaçons pour une fraîcheur maximale',    en: 'Add ice for maximum freshness'                        }, price: '2,000',  bestseller: false },
+    ]
+  },
+
+  // ─── JAWAJIM ───
+  {
+    category: 'jawajim',
+    categoryLabel: { fr: 'Jawajim', en: 'Jawajim' },
+    icon: '🏺',
+    items: [
+      { name: { fr: 'Jawajim Madison', en: 'Madison Jawajim' }, desc: { fr: 'La jawajim signature de la maison Madison', en: 'The signature jawajim of Madison house' }, price: '13,000', bestseller: true  },
+    ]
+  },
+];
+
+// ════════════════════════════════════════
+//  RENDER ENGINE
+// ════════════════════════════════════════
+function t(obj) {
+  // Translate a {fr, en} object based on currentLang
+  if (typeof obj === 'string') return obj;
+  return obj[currentLang] || obj['fr'];
+}
+
+function formatPrice(price) {
+  if (price.includes('TND')) return price;
+  return price + ' <span class="currency">TND</span>';
+}
+
+function getBadgeLabel() {
+  return uiStrings[currentLang].badgeHeart;
+}
+
+function renderNormalCard(item) {
+  return `
+    <div class="item-card ${item.bestseller ? 'bestseller' : ''}">
+      <div class="item-info">
+        <div class="item-name-row">
+          <span class="item-name">${t(item.name)}</span>
+          ${item.bestseller ? `<span class="badge-heart">${getBadgeLabel()}</span>` : ''}
+        </div>
+        ${item.desc ? `<p class="item-desc">${t(item.desc)}</p>` : ''}
+      </div>
+      <div class="item-price">${formatPrice(item.price)}</div>
+    </div>`;
+}
+
+function renderFormuleCard(item) {
+  const tags = t(item.tags);
+  const tagsHtml = tags.map(tag => `<li>${tag}</li>`).join('');
+  return `
+    <div class="formule-card ${item.bestseller ? 'bestseller-formule' : ''}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;margin-bottom:0.5rem;">
+        <div>
+          <div class="formule-title">${t(item.name)}${item.bestseller ? ' <span style="font-size:0.75rem">❤️</span>' : ''}</div>
+          ${item.subLabel ? `<div style="font-size:0.72rem;color:rgba(255,255,255,0.5);margin-top:0.1rem">${t(item.subLabel)}</div>` : ''}
+        </div>
+        <div class="formule-price">${item.price.replace('TND','').trim()}<span class="formule-currency">TND</span></div>
+      </div>
+      <ul class="formule-items">${tagsHtml}</ul>
+    </div>`;
+}
+
+function renderSection(section, searchQuery = '') {
+  const q = searchQuery.toLowerCase().trim();
+  let filteredItems = section.items;
+
+  if (q) {
+    filteredItems = section.items.filter(item => {
+      const name = t(item.name).toLowerCase();
+      const desc = item.desc ? t(item.desc).toLowerCase() : '';
+      const tags = item.tags ? t(item.tags).join(' ').toLowerCase() : '';
+      return name.includes(q) || desc.includes(q) || tags.includes(q);
+    });
+  }
+
+  if (filteredItems.length === 0) return '';
+
+  const cardsHtml = section.isFormule
+    ? filteredItems.map(renderFormuleCard).join('')
+    : filteredItems.map(renderNormalCard).join('');
+
+  return `
+    <section class="menu-section fade-in" data-cat="${section.category}">
+      <div class="section-header">
+        <div class="section-icon">${section.icon}</div>
+        <h2 class="section-title">${t(section.categoryLabel)}</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="items-grid">${cardsHtml}</div>
+    </section>`;
+}
+
+function renderMenu(catFilter = 'all', searchQuery = '') {
+  const container = document.getElementById('menuContainer');
+  const noResults = document.getElementById('noResults');
+  let html = '';
+  let hasResults = false;
+
+  for (const section of menuData) {
+    if (catFilter !== 'all' && section.category !== catFilter) continue;
+    const sectionHtml = renderSection(section, searchQuery);
+    if (sectionHtml) { html += sectionHtml; hasResults = true; }
+  }
+
+  container.innerHTML = html;
+  noResults.style.display = hasResults ? 'none' : 'block';
+  document.getElementById('noResultsText').textContent = uiStrings[currentLang].noResults;
+
+  // Intersection Observer for fade-in
+  const sections = container.querySelectorAll('.fade-in');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  sections.forEach(s => obs.observe(s));
+}
+
+// ════════════════════════════════════════
+//  LANGUAGE SWITCHER
+// ════════════════════════════════════════
+function setLang(lang) {
+  if (lang === currentLang) return;
+  currentLang = lang;
+
+  // Update toggle button styles
+  document.getElementById('btnFR').classList.toggle('active', lang === 'fr');
+  document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+
+  // Update search placeholder
+  document.getElementById('searchInput').placeholder = uiStrings[lang].searchPlaceholder;
+
+  // Update Instagram button label
+  document.getElementById('instaLabel').textContent = uiStrings[lang].instaLabel;
+
+  // Update nav labels
+  document.querySelectorAll('.nav-label[data-key]').forEach(el => {
+    const key = el.dataset.key;
+    if (uiStrings[lang][key]) el.textContent = uiStrings[lang][key];
+  });
+
+  // Animate content fade out → re-render → fade in
+  const container = document.getElementById('menuContainer');
+  container.classList.add('switching');
+  setTimeout(() => {
+    renderMenu(currentCat, document.getElementById('searchInput').value);
+    container.classList.remove('switching');
+  }, 180);
+}
+
+// ════════════════════════════════════════
+//  CATEGORY NAV
+// ════════════════════════════════════════
+let currentCat = 'all';
+
+document.getElementById('catScroll').addEventListener('click', (e) => {
+  const btn = e.target.closest('.cat-btn');
+  if (!btn) return;
+  const cat = btn.dataset.cat;
+  currentCat = cat;
+
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+
+  const searchVal = document.getElementById('searchInput').value;
+  renderMenu(cat, searchVal);
+  window.scrollTo({ top: document.getElementById('stickyNav').offsetTop - 1, behavior: 'smooth' });
+});
+
+// ════════════════════════════════════════
+//  SEARCH
+// ════════════════════════════════════════
+let searchTimeout;
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => {
+    const val = e.target.value;
+    if (val.trim()) {
+      currentCat = 'all';
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector('[data-cat="all"]').classList.add('active');
+    }
+    renderMenu(currentCat, val);
+  }, 200);
+});
+
+// ════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════
+renderMenu();
+</script>
+</body>
+</html>
